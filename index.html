@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipeline de Clientes — Atelle Real Estate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div>
+        <div class="header-title">Pipeline de Clientes</div>
+        <div class="header-sub">Real Estate — Atelle</div>
+      </div>
+      <button class="add-btn" onclick="openModal()">+ Nuevo cliente</button>
+    </div>
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="toolbar">
+      <input class="search-input" type="text" placeholder="Buscar por nombre o dirección..." oninput="renderLeads()" id="searchInput" />
+      <button class="filter-btn active" onclick="setFilter('todos')" id="filter-todos">Todos</button>
+      <button class="filter-btn" onclick="setFilter('owner')" id="filter-owner">Dueño directo</button>
+      <button class="filter-btn" onclick="setFilter('realtor')" id="filter-realtor">Realtor</button>
+    </div>
+
+    <div class="leads-grid" id="leadsGrid"></div>
+
+    <!-- Modal: Agregar / Editar -->
+    <div id="modalAdd" class="modal-overlay hidden" onclick="closeModalOutside(event)">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title" id="modalTitleText">Nuevo cliente</span>
+          <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre completo *</label>
+              <input class="form-input" id="f-name" placeholder="Juan Pérez" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teléfono *</label>
+              <input class="form-input" id="f-phone" placeholder="+1 555 000 0000" type="tel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dirección de la propiedad *</label>
+            <input class="form-input" id="f-address" placeholder="123 Oak Street, Miami FL 33101" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Tipo de cliente</label>
+              <select class="form-input" id="f-type">
+                <option value="owner">Dueño directo</option>
+                <option value="realtor">Realtor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estado del lead</label>
+              <select class="form-input" id="f-status">
+                <option value="hot">🔴 Caliente</option>
+                <option value="warm">🟡 Tibio</option>
+                <option value="cold">⚪ Frío</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio estimado ($)</label>
+            <input class="form-input" id="f-price" placeholder="350,000" type="text" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notas</label>
+            <textarea class="form-input" id="f-notes" placeholder="Detalles importantes del cliente o propiedad..." rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Foto de la propiedad</label>
+            <div class="photo-upload" id="photoUploadArea">
+              <input type="file" accept="image/*" onchange="handlePhoto(event)" id="photoInput" />
+              <div id="photoPlaceholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="m21 15-5-5L5 21"/>
+                </svg>
+                <div style="margin-top:6px;">Toca para subir foto</div>
+              </div>
+              <img id="photoPreview" class="photo-preview hidden" alt="Vista previa de la propiedad" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+          <button class="btn-save" onclick="saveLead()">Guardar cliente</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Detalle -->
+    <div id="modalDetail" class="modal-overlay hidden" onclick="closeDetailOutside(event)">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">Detalle del cliente</span>
+          <button class="modal-close" onclick="closeDetail()">&#x2715;</button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
